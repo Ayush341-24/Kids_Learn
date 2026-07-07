@@ -1,0 +1,279 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>KidDSA World - Learn Algorithms Through Fun Games!</title>
+    <!-- CSS Style Link -->
+    <link rel="stylesheet" href="/style.css" />
+  </head>
+  <body>
+
+    <!-- Ambient Glassmorphic Background Blobs -->
+    <div class="glass-blob-bg" aria-hidden="true">
+      <div class="blob-glow blob-purple"></div>
+      <div class="blob-glow blob-blue"></div>
+      <div class="blob-glow blob-pink"></div>
+      <div class="blob-glow blob-green"></div>
+    </div>
+
+    <!-- Header / Navigation -->
+    <header>
+      <div class="container nav-container">
+        <a href="#home" class="logo">
+          🎓 KidDSA World
+        </a>
+        <nav>
+          <ul>
+            <li><a href="#home" class="active">🏠 Home</a></li>
+            <li><a href="#leaderboard">🏆 Leaderboard</a></li>
+            <li><a href="#about">👋 About Characters</a></li>
+          </ul>
+        </nav>
+      </div>
+    </header>
+
+    <!-- Main Content Area -->
+    <main class="container">
+
+      <!-- SECTION 1: HOME / DASHBOARD -->
+      <section id="home" class="active">
+        
+        <!-- Hero Section -->
+        <div class="hero">
+          <h1>Learn Data Structures & Algorithms Through Fun Games!</h1>
+          <p>Play, Learn, Think, and Become a Young Problem Solver. Over 15 Interactive Activities!</p>
+          <div class="hero-buttons">
+            <button class="btn btn-primary" id="btn-start-playing">Start Playing 🎮</button>
+            <button class="btn btn-secondary" id="btn-explore-games">Explore Games 🔍</button>
+          </div>
+        </div>
+
+        <!-- Progress Tracker -->
+        <div class="progress-container">
+          <div class="progress-stat">
+            <div class="stat-emoji">⭐</div>
+            <div class="stat-info">
+              <div class="stat-val" id="stat-stars">0</div>
+              <div class="stat-label">Stars Earned</div>
+            </div>
+          </div>
+          <div class="progress-stat">
+            <div class="stat-emoji">🏆</div>
+            <div class="stat-info">
+              <div class="stat-val" id="stat-completed">0</div>
+              <div class="stat-label">Games Done</div>
+            </div>
+          </div>
+          <div class="progress-stat">
+            <div class="stat-emoji">🎯</div>
+            <div class="stat-info">
+              <div class="stat-val" id="stat-score">100</div>
+              <div class="stat-label">Highest Score</div>
+            </div>
+          </div>
+          <div class="progress-stat">
+            <div class="stat-emoji">📚</div>
+            <div class="stat-info">
+              <div class="stat-val" id="stat-algos">0</div>
+              <div class="stat-label">Algos Mastered</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Learning Dashboard Grid -->
+        <div id="dashboard-section" class="section-header">
+          <h2>Select Your Adventure Island 🏝️</h2>
+          <p>Pick any island category to start learning core computer science concepts!</p>
+        </div>
+
+        <!-- Filters -->
+        <div class="category-filters">
+          <button class="filter-btn active" data-category="all">🌈 Show All Games</button>
+          <button class="filter-btn" data-category="sorting">🫧 Sorting Races</button>
+          <button class="filter-btn" data-category="searching">🔍 Search Hunts</button>
+          <button class="filter-btn" data-category="structures">📦 Data Structures</button>
+          <button class="filter-btn" data-category="recursion">🎨 Recursion Stack</button>
+          <button class="filter-btn" data-category="backtracking">👑 Backtracking</button>
+        </div>
+
+        <!-- Grid layout of games -->
+        <div class="games-grid" id="games-grid">
+          <!-- Dynamic injection from script.js -->
+        </div>
+
+      </section>
+
+      <!-- SECTION 2: ACTIVE GAME PLAY ARENA -->
+      <section id="game-play">
+        
+        <!-- Game Play Header -->
+        <div class="game-play-header">
+          <div class="game-title-area">
+            <div class="game-title-emoji" id="active-game-emoji">🫧</div>
+            <div class="game-title-text">
+              <h2 id="active-game-title">Bubble Sort Race</h2>
+              <span id="active-game-category">SORTING ALGORITHM</span>
+            </div>
+          </div>
+          <button class="btn btn-red btn-sm" id="btn-back-to-games">← Back to Playground</button>
+        </div>
+
+        <!-- Split Screen Layout -->
+        <div class="game-split">
+          
+          <!-- Left side: Interactive Visualizer Arena -->
+          <div class="interactive-arena">
+            <div class="arena-playground" id="arena-playground">
+              <!-- Visual elements generated dynamically via script.js -->
+            </div>
+            
+            <!-- Shared animation controls -->
+            <div class="arena-controls">
+              <div class="control-slider">
+                <span>⚡ Animation Speed:</span>
+                <input type="range" id="speed-slider" min="50" max="950" value="500" />
+              </div>
+            </div>
+          </div>
+
+          <!-- Right side: Learning Specifications & Viva Prep -->
+          <div class="learning-panel">
+            
+            <!-- College Project Tech Specs -->
+            <div class="panel-card">
+              <h3>🎓 College Viva Specs</h3>
+              <div class="viva-specs">
+                <div class="viva-item">
+                  <div class="viva-label">Data Structure</div>
+                  <div class="viva-val" id="spec-ds">Array</div>
+                </div>
+                <div class="viva-item">
+                  <div class="viva-label">Time Complexity</div>
+                  <div class="viva-val" id="spec-time">O(n²)</div>
+                </div>
+                <div class="viva-item">
+                  <div class="viva-label">Space Complexity</div>
+                  <div class="viva-val" id="spec-space">O(1)</div>
+                </div>
+                <div class="viva-item">
+                  <div class="viva-label">Best Scenario</div>
+                  <div class="viva-val">O(n)</div>
+                </div>
+              </div>
+
+              <!-- Real-time algorithm stats -->
+              <div class="operation-stats">
+                <div class="stat-item">
+                  <div class="stat-num" id="stat-steps">0</div>
+                  <div class="stat-label">Steps Count</div>
+                </div>
+                <div class="stat-item">
+                  <div class="stat-num" id="stat-ops">0</div>
+                  <div class="stat-label">Swaps / Ops</div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Child-Friendly Narrative explanation -->
+            <div class="panel-card">
+              <h3>📖 Kid Story Explanation</h3>
+              <div class="explanation-text" id="game-explanation-text">
+                <p>Loading the fun child story explanation...</p>
+              </div>
+            </div>
+
+          </div>
+
+        </div>
+
+      </section>
+
+      <!-- SECTION 3: LEADERBOARD -->
+      <section id="leaderboard">
+        <div class="leaderboard-container">
+          <h2 class="leaderboard-title">🏆 Kid Explorer Rankings</h2>
+          
+          <!-- Leaderboard List -->
+          <div class="leaderboard-list" id="leaderboard-list">
+            <!-- Dynamic elements injection -->
+          </div>
+
+          <!-- Form to join leaderboard -->
+          <div class="leaderboard-form">
+            <h3>Add Your Name to the Leaderboard! 🌟</h3>
+            <div class="leaderboard-input-group">
+              <input type="text" id="username-input" class="leaderboard-input" placeholder="Enter your explorer name..." maxlength="20" />
+              <button class="btn btn-green btn-sm" id="btn-join-leaderboard">Join Board 🚀</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 4: ABOUT CHARACTERS -->
+      <section id="about">
+        <div class="section-header">
+          <h2>Meet the KidDSA Characters! 👋</h2>
+          <p>These cute friends are the master minds behind our computer science adventures!</p>
+        </div>
+
+        <div class="about-grid">
+          <div class="about-card">
+            <div class="about-avatar">🫧</div>
+            <h3 class="about-name">Bubble Jellyfish</h3>
+            <div class="about-role">Bubble Sort Expert</div>
+            <p class="explanation-text">Loves comparing neighbors in the sea and floating heavy things down while lifting bubbly things up!</p>
+          </div>
+
+          <div class="about-card">
+            <div class="about-avatar">🔎</div>
+            <h3 class="about-name">Sherlock Dog</h3>
+            <div class="about-role">Binary Search Master</div>
+            <p class="explanation-text">Guaranteed to find any hidden key in record steps by always sniffing the exact middle and throwing away half the range!</p>
+          </div>
+
+          <div class="about-card">
+            <div class="about-avatar">🐭</div>
+            <h3 class="about-name">Squeaky Mouse</h3>
+            <div class="about-role">BFS Pathfinder</div>
+            <p class="explanation-text">Expands in rapid circular ripple waves to navigate wall grids. Squeaks with joy whenever the cheese path lights up!</p>
+          </div>
+
+          <div class="about-card">
+            <div class="about-avatar">🥞</div>
+            <h3 class="about-name">Pancake Turtle</h3>
+            <div class="about-role">Stack Builder</div>
+            <p class="explanation-text">Enjoys stacking colorful pancake blocks high. Reminds us that the last pancake stacked is the first pancake eaten!</p>
+          </div>
+
+          <div class="about-card">
+            <div class="about-avatar">🚍</div>
+            <h3 class="about-name">Buster Beaver</h3>
+            <div class="about-role">Queue Bus Conductor</div>
+            <p class="explanation-text">Directs the animal boarding lines. Strictly enforces the FIFO rule: First animal in line gets to hop on the bus first!</p>
+          </div>
+
+          <div class="about-card">
+            <div class="about-avatar">👑</div>
+            <h3 class="about-name">Penelope Queen</h3>
+            <div class="about-role">Backtracking Royalty</div>
+            <p class="explanation-text">Places her royal chess queens carefully. If a conflict pops up, she graciously rewinds and tries a different court!</p>
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer>
+      <div class="container">
+        <h3>🎓 KidDSA World</h3>
+        <p>"Learning Algorithms Through Fun."</p>
+        <p style="font-size: 0.85rem; margin-top: 10px;">College Data Structures & Algorithms (DSA) Project. 100% Vanilla JS & CSS.</p>
+      </div>
+    </footer>
+
+    <!-- Main JS script Link -->
+    <script type="module" src="/script.js"></script>
+  </body>
+</html>
